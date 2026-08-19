@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nooodL — healthy screen time for curious minds</title>
+<meta name="description" content="nooodL helps young people notice the world around them, connect it to what they learn, and stay curious for the right reasons.">
+<link rel="icon" href="nooodl-n-icon.png">
+<style>
+:root{
+  --orange:#e39a08;--ink:#111111;--paper:#fff9ee;--white:#fffdfa;
+  --blue:#335cff;--mint:#64cfa4;--coral:#ff6b5d;--lilac:#8f80f7;
+  --sky:#70c4df;--muted:#65615b;--line:rgba(17,17,17,.12);
+  --page:min(1160px,90vw);--round:34px;
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none} img,video{display:block;max-width:100%} button{font:inherit}
+.join-fixed{position:fixed;top:20px;right:22px;z-index:100;background:var(--ink);color:#fff;border-radius:999px;padding:13px 20px;font-weight:800;font-size:14px;box-shadow:0 10px 28px rgba(0,0,0,.1);transition:.2s ease}
+.join-fixed:hover{transform:translateY(-2px);background:#2b2b2b}
+
+/* HERO: logo first, product already in sight */
+.hero{height:100svh;min-height:720px;position:relative;overflow:hidden;background:var(--paper);isolation:isolate}
+.hero-brand{position:absolute;z-index:10;top:10.5vh;left:50%;transform:translateX(-50%);width:min(940px,76vw);text-align:center}
+.hero-logo{width:100%;margin:auto}
+.hero-tagline{margin:24px 0 0;font-size:clamp(18px,1.6vw,25px);font-weight:650;letter-spacing:-.025em;color:#34312d}
+.hero-stage{position:absolute;left:50%;bottom:-235px;transform:translateX(-50%);width:min(820px,86vw);height:680px;display:grid;place-items:start center;z-index:4}
+.hero-halo{position:absolute;top:80px;width:680px;height:480px;border-radius:50%;background:#f6e2ae;z-index:0}
+.hero-phone{position:relative;z-index:3;width:320px;height:650px;background:#0d0e10;border-radius:47px;padding:9px;box-shadow:0 36px 90px rgba(49,33,5,.22);transform:rotate(-1.2deg)}
+.hero-screen{height:100%;border-radius:39px;overflow:hidden;background:#111;position:relative}
+.hero-screen video{width:100%;height:100%;object-fit:cover}
+.hero-screen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,.02) 42%,rgba(0,0,0,.82));pointer-events:none}
+.phone-logo{position:absolute;z-index:4;top:24px;left:21px;width:112px;padding:8px 10px;border-radius:12px;background:rgba(255,249,238,.93);backdrop-filter:blur(8px)}
+.phone-question{position:absolute;z-index:4;left:23px;right:22px;bottom:28px;color:#fff}
+.phone-question small{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:900;color:#ffd06e}
+.phone-question h2{margin:9px 0 12px;font-size:29px;line-height:1.04;letter-spacing:-.04em;font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif}
+.phone-tags{display:flex;gap:6px;flex-wrap:wrap}.phone-tags span{font-size:10px;padding:7px 9px;border-radius:999px;background:rgba(255,255,255,.15);backdrop-filter:blur(7px)}
+.hero-shape{position:absolute;z-index:2;display:grid;place-items:center}
+.hs1{width:110px;height:110px;border-radius:50%;background:var(--blue);left:4%;top:230px;transform:rotate(-8deg)}
+.hs2{width:94px;height:94px;border-radius:24px;background:var(--mint);right:5%;top:165px;transform:rotate(11deg)}
+.hs3{width:74px;height:74px;border-radius:50%;background:var(--coral);right:11%;top:390px}
+.hs4{width:60px;height:60px;background:var(--lilac);left:13%;top:430px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.o-counter{width:31%;height:31%;background:var(--paper)}.circle{border-radius:50%}.square{border-radius:5px}.triangle{clip-path:polygon(50% 0,100% 100%,0 100%)}
+.hero-dot{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--orange);left:18%;top:140px}.hero-diamond{position:absolute;width:14px;height:14px;background:var(--mint);right:18%;top:310px;transform:rotate(45deg);border-radius:3px}
+
+/* Sticky statement sequence */
+.scroll-story{height:330vh;position:relative;background:#fff}
+.sticky-frame{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:9vh 5vw;overflow:hidden}
+.sticky-copy{width:min(980px,88vw);text-align:center;position:relative;min-height:270px;display:grid;place-items:center}
+.story-line{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transform:translateY(12px);transition:opacity .42s ease,transform .42s ease;font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-size:clamp(38px,4.5vw,66px);line-height:1.03;letter-spacing:-.045em}
+.story-line.active{opacity:1;transform:none}.story-line span{max-width:920px}.orange{color:var(--orange)}.blue{color:var(--blue)}.mint{color:#2d9a70}.coral{color:var(--coral)}
+.story-mark{position:absolute;bottom:8vh;width:38px;height:38px;border-radius:50%;background:var(--orange);display:grid;place-items:center}.story-mark i{display:block;width:11px;height:11px;background:white}
+.story-step{height:82.5vh}.story-triggers{position:absolute;inset:0;pointer-events:none}
+
+/* Three curiosities, one at a time */
+.curiosities{background:var(--paper)}
+.curiosity-intro{width:var(--page);margin:auto;padding:14vh 0 4vh;text-align:center}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.11em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.curiosity-intro h2,.look-away h2,.parents h2,.values h2,.pilot h2{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;letter-spacing:-.045em}
+.curiosity-intro h2{font-size:clamp(42px,5vw,70px);line-height:.98;margin:0 auto;max-width:13ch}
+.curiosity-row{min-height:78svh;display:grid;align-items:center;padding:8vh 0}
+.curiosity-row:nth-of-type(2){background:#eef3ff}.curiosity-row:nth-of-type(3){background:#f2faf6}.curiosity-row:nth-of-type(4){background:#fff4ef}
+.curiosity-inner{width:var(--page);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center}
+.curiosity-row.flip .visual{order:2}.curiosity-row.flip .copy{order:1}
+.visual{position:relative;display:grid;place-items:center;min-height:510px}
+.poster{width:min(365px,78%);border-radius:28px;overflow:hidden;box-shadow:0 30px 75px rgba(24,24,24,.13);transform:rotate(-2deg);background:white}
+.flip .poster{transform:rotate(2deg)}.poster img{width:100%;height:auto}
+.visual .accent{position:absolute;width:94px;height:94px;border-radius:50%;background:var(--orange);z-index:0;left:8%;bottom:9%}.visual .accent.square{border-radius:22px;background:var(--mint);left:auto;right:7%;top:10%;bottom:auto}.visual .accent.tri{background:var(--blue);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0;left:7%;top:12%;bottom:auto}
+.copy{max-width:520px}.copy small{font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:900;color:var(--orange)}.copy h3{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-size:clamp(38px,4.8vw,67px);line-height:.98;letter-spacing:-.05em;margin:16px 0 0}.copy p{font-size:18px;line-height:1.5;color:var(--muted);max-width:400px;margin:22px 0 0}
+
+/* Look away */
+.look-away{min-height:92svh;background:#e8f5ef;display:grid;align-items:center;padding:10vh 0}
+.look-inner{width:var(--page);margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.look-away h2{font-size:clamp(48px,5.8vw,82px);line-height:.96;margin:0;max-width:9ch}.look-away p{font-size:clamp(20px,1.6vw,25px);line-height:1.45;color:#365347;max-width:550px;margin:26px 0 0}
+.rainbow-stage{min-height:440px;display:grid;place-items:center;position:relative}.rainbow{width:min(500px,78vw);aspect-ratio:1.55/1;position:relative;overflow:hidden}.arc{position:absolute;left:50%;bottom:-50%;transform:translateX(-50%);border-style:solid;border-bottom:0;border-radius:999px 999px 0 0}.a1{width:100%;height:100%;border-width:44px;border-color:var(--coral)}.a2{width:82%;height:82%;border-width:44px;border-color:var(--orange)}.a3{width:64%;height:64%;border-width:44px;border-color:var(--sky)}.a4{width:46%;height:46%;border-width:44px;border-color:var(--lilac)}
+
+/* Parent view, softened */
+.parents{padding:14vh 0;background:#f0edff;color:var(--ink)}
+.parents-inner{width:var(--page);margin:auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:8vw;align-items:center}
+.parents h2{font-size:clamp(44px,5.2vw,74px);line-height:.97;margin:0;max-width:9ch}.parents p{font-size:20px;line-height:1.5;color:#59536e;max-width:500px;margin:24px 0 0}
+.insight-card{background:var(--white);border-radius:34px;padding:30px;max-width:565px;margin-left:auto;box-shadow:0 25px 70px rgba(79,68,118,.1)}
+.insight-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.insight-top img{width:145px}.insight-top span{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;background:#ece8ff;padding:8px 10px;border-radius:999px}
+.insight-card h3{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-size:29px;line-height:1.07;margin:0 0 22px;max-width:15ch}.interests{display:flex;flex-wrap:wrap;gap:9px}.interest{background:#fff;border:1px solid rgba(17,17,17,.08);padding:11px 13px;border-radius:15px;font-size:13px;font-weight:800}.interest:nth-child(1){box-shadow:inset 4px 0 var(--mint)}.interest:nth-child(2){box-shadow:inset 4px 0 var(--orange)}.interest:nth-child(3){box-shadow:inset 4px 0 var(--blue)}
+.next-step{margin-top:22px;background:#e7f6ee;border-radius:21px;padding:19px}.next-step small{font-size:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:900;color:#2c7958}.next-step b{display:block;font-size:19px;margin:7px 0 4px}.next-step span{font-size:13px;line-height:1.42;color:#536359}
+
+/* Values */
+.values{padding:14vh 0;background:var(--paper)}.values-inner{width:var(--page);margin:auto}.values-top{text-align:center;margin-bottom:55px}.values h2{font-size:clamp(44px,5.3vw,76px);line-height:.97;margin:0 auto;max-width:10ch}.belief-link{display:inline-block;margin-top:26px;font-size:15px;font-weight:850;border-bottom:2px solid currentColor;padding-bottom:4px}
+.value-list{max-width:900px;margin:auto;border-top:1px solid var(--line)}.value{display:grid;grid-template-columns:58px 1fr;gap:25px;align-items:center;border-bottom:1px solid var(--line);padding:27px 0}.value-shape{width:40px;height:40px;border-radius:50%;background:var(--orange)}.value:nth-child(2) .value-shape{border-radius:10px;background:var(--mint)}.value:nth-child(3) .value-shape{background:var(--blue);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}.value:nth-child(4) .value-shape{background:var(--coral);clip-path:polygon(50% 0,61% 35%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,39% 35%);border-radius:0}.value h3{font-family:"Arial Rounded MT Bold","Trebuchet MS",Arial,sans-serif;font-size:clamp(28px,3vw,42px);line-height:1.06;margin:0}
+
+/* Pilot */
+.pilot{min-height:82svh;background:var(--orange);display:grid;place-items:center;text-align:center;padding:11vh 5vw}.pilot-inner{width:min(850px,88vw)}.pilot-logo{width:min(610px,74vw);margin:0 auto 44px;filter:brightness(0)}.pilot h2{font-size:clamp(44px,5.4vw,76px);line-height:.97;margin:0 auto 20px;max-width:10ch}.pilot p{font-size:19px;line-height:1.45;max-width:570px;margin:0 auto 28px}.pilot-button{display:inline-flex;background:var(--ink);color:#fff;padding:15px 24px;border-radius:999px;font-weight:850}
+footer{background:var(--orange);padding:0 4vw 24px;display:flex;justify-content:space-between;gap:20px;font-size:12px;font-weight:750;color:#5a3b05}
+
+@media(max-width:860px){
+ .join-fixed{top:13px;right:13px;padding:12px 16px}.hero{min-height:760px}.hero-brand{top:12vh;width:86vw}.hero-tagline{margin-top:18px}.hero-stage{bottom:-270px;width:96vw}.hero-halo{width:520px;height:410px;top:85px}.hero-phone{width:286px;height:580px}.hs1{width:82px;height:82px;left:2%;top:245px}.hs2{width:72px;height:72px;right:2%;top:190px}.hs3{width:60px;height:60px;right:4%;top:380px}.hs4{width:47px;height:47px;left:7%;top:420px}.hero-dot,.hero-diamond{display:none}
+ .scroll-story{height:315vh}.story-line{font-size:clamp(36px,9.7vw,58px)}
+ .curiosity-intro{padding-top:11vh}.curiosity-row{min-height:auto;padding:10vh 0}.curiosity-inner{grid-template-columns:1fr;gap:35px}.curiosity-row.flip .visual,.curiosity-row.flip .copy{order:initial}.visual{min-height:430px}.poster{width:min(320px,72vw)}.copy{text-align:center;margin:auto}.copy h3{font-size:clamp(38px,10vw,58px)}.copy p{margin:18px auto 0}
+ .look-inner,.parents-inner{grid-template-columns:1fr;gap:50px}.rainbow-stage{min-height:330px}.parents h2,.look-away h2,.values h2{font-size:clamp(42px,10.8vw,64px)}.insight-card{margin:0;max-width:none}.value{grid-template-columns:48px 1fr;gap:16px}.value-shape{width:36px;height:36px}
+ footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.story-line{transition:none}.hero-phone{transform:none}}
+</style>
+</head>
+<body>
+<a class="join-fixed" href="#pilot">Join the pilot</a>
+<main>
+  <section class="hero">
+    <div class="hero-brand">
+      <img class="hero-logo" src="nooodl-wordmark.png" alt="nooodL">
+      <p class="hero-tagline">Healthy screen time for curious minds.</p>
+    </div>
+    <span class="hero-dot" aria-hidden="true"></span><span class="hero-diamond" aria-hidden="true"></span>
+    <div class="hero-stage" aria-label="A glimpse of the nooodL experience">
+      <div class="hero-halo"></div>
+      <span class="hero-shape hs1"><i class="o-counter circle"></i></span>
+      <span class="hero-shape hs2"><i class="o-counter square"></i></span>
+      <span class="hero-shape hs3"><i class="o-counter circle"></i></span>
+      <span class="hero-shape hs4"></span>
+      <div class="hero-phone">
+        <div class="hero-screen">
+          <video src="touchscreen.mp4" poster="touchscreen.jpg" autoplay muted loop playsinline preload="metadata"></video>
+          <img class="phone-logo" src="nooodl-wordmark.png" alt="nooodL">
+          <div class="phone-question">
+            <small>Today’s curiosity</small>
+            <h2>How does your phone know where you tapped?</h2>
+            <div class="phone-tags"><span>Physics</span><span>Engineering</span><span>Everyday life</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scroll-story" aria-label="How nooodL sees learning">
+    <div class="sticky-frame">
+      <div class="sticky-copy">
+        <div class="story-line active"><span>The things around us are full of <span class="orange">ideas.</span></span></div>
+        <div class="story-line"><span>A touchscreen can be <span class="blue">physics.</span><br>A price tag can be <span class="orange">economics.</span></span></div>
+        <div class="story-line"><span>What you learn in a textbook is already <span class="mint">out there in the world.</span></span></div>
+        <div class="story-line"><span><span class="orange">nooodL</span> helps you notice the connections.</span></div>
+      </div>
+      <div class="story-mark" aria-hidden="true"><i id="story-counter" class="circle"></i></div>
+    </div>
+    <div class="story-triggers" aria-hidden="true">
+      <div class="story-step" data-step="0"></div><div class="story-step" data-step="1"></div><div class="story-step" data-step="2"></div><div class="story-step" data-step="3"></div>
+    </div>
+  </section>
+
+  <section class="curiosities">
+    <div class="curiosity-intro"><div class="eyebrow">A few things worth wondering about</div><h2>Ordinary things get interesting when you look closer.</h2></div>
+
+    <article class="curiosity-row">
+      <div class="curiosity-inner">
+        <div class="visual"><span class="accent tri"></span><div class="poster"><img src="gps.jpg" alt="A nooodL GPS explainer visual"></div></div>
+        <div class="copy"><small>Space + maths</small><h3>How does GPS know where you are?</h3><p>Your blue dot begins with clocks, satellites and a little geometry.</p></div>
+      </div>
+    </article>
+
+    <article class="curiosity-row flip">
+      <div class="curiosity-inner">
+        <div class="visual"><span class="accent square"></span><div class="poster"><img src="chip.jpg" alt="A nooodL microchip explainer visual"></div></div>
+        <div class="copy"><small>Physics + engineering</small><h3>What is actually happening inside a chip?</h3><p>A familiar object becomes a doorway into switches, signals and tiny systems.</p></div>
+      </div>
+    </article>
+
+    <article class="curiosity-row">
+      <div class="curiosity-inner">
+        <div class="visual"><span class="accent"></span><div class="poster"><img src="phone-cost.jpg" alt="A nooodL smartphone economics explainer visual"></div></div>
+        <div class="copy"><small>Economics</small><h3>Why can the same phone cost differently around the world?</h3><p>One object can connect manufacturing, taxes, markets and the price you finally see.</p></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="look-away">
+    <div class="look-inner">
+      <div><div class="eyebrow">From screen to world</div><h2>Can you make a rainbow yourself?</h2><p>A good screen should sometimes give you a reason to look away from it.</p></div>
+      <div class="rainbow-stage" aria-hidden="true"><div class="rainbow"><div class="arc a1"></div><div class="arc a2"></div><div class="arc a3"></div><div class="arc a4"></div></div></div>
+    </div>
+  </section>
+
+  <section class="parents">
+    <div class="parents-inner">
+      <div><div class="eyebrow" style="color:#6253c9">For parents</div><h2>Stay in the loop — for the right reasons.</h2><p>See what keeps catching their attention. Then help nurture it in the real world.</p></div>
+      <div class="insight-card">
+        <div class="insight-top"><img src="nooodl-wordmark.png" alt="nooodL"><span>Parent view</span></div>
+        <h3>What seems to be catching their attention lately</h3>
+        <div class="interests"><span class="interest">Technology & systems</span><span class="interest">Money & markets</span><span class="interest">Space & maps</span></div>
+        <div class="next-step"><small>A thoughtful next step</small><b>Try an electronics workshop together</b><span>“How things work” has been showing up across different nooodL experiences.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="values-inner">
+      <div class="values-top"><div class="eyebrow">What we value</div><h2>A screen should open up the world.</h2><a class="belief-link" href="learning.html">Read what we believe about learning →</a></div>
+      <div class="value-list">
+        <div class="value"><div class="value-shape"></div><h3>Notice first.</h3></div>
+        <div class="value"><div class="value-shape"></div><h3>Connect ideas.</h3></div>
+        <div class="value"><div class="value-shape"></div><h3>Think, don’t just consume.</h3></div>
+        <div class="value"><div class="value-shape"></div><h3>Leave the screen sometimes.</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pilot" id="pilot">
+    <div class="pilot-inner"><img class="pilot-logo" src="nooodl-wordmark.png" alt="nooodL"><h2>Help us shape the first pilot.</h2><p>We’re building nooodL with a small group of curious young people and families before we go wider.</p><a class="pilot-button" href="mailto:?subject=I%27m%20interested%20in%20the%20nooodL%20pilot">Join the pilot →</a></div>
+  </section>
+</main>
+<footer><span>nooodL · concept prototype</span><span>Healthy screen time for curious minds.</span></footer>
+<script>
+const lines=[...document.querySelectorAll('.story-line')];
+const steps=[...document.querySelectorAll('.story-step')];
+const counter=document.getElementById('story-counter');
+const shapes=['circle','square','triangle','circle'];
+function setStory(i){lines.forEach((line,j)=>line.classList.toggle('active',j===i)); counter.className=shapes[i];}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)setStory(Number(e.target.dataset.step));}),{rootMargin:'-45% 0px -45% 0px',threshold:0});
+steps.forEach(s=>observer.observe(s));
+const videos=[...document.querySelectorAll('video')];
+const vo=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause();}),{threshold:.12});videos.forEach(v=>vo.observe(v));
+</script>
+</body>
+</html>
